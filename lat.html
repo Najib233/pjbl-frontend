@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Info Pariwisata Indonesia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Beberapa wisata di Indonesia</h1>
+      <nav class="nav">
+        <button id="nav-home" class="nav-btn active">Beranda</button>
+        <button id="nav-fav" class="nav-btn">Favorite</button>
+        <button id="nav-contact" class="nav-btn">Kontak</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="page-home">
+      <div class="controls">
+        <div class="search-box">
+          <input id="search-input" type="search" placeholder="Cari wisata berdasarkan nama..." />
+          <button id="search-clear" title="Reset pencarian">×</button>
+        </div>
+
+        <div class="categories" id="category-list">
+          <button class="cat-btn active" data-cat="all">Semua</button>
+          <button class="cat-btn" data-cat="Pantai">Pantai</button>
+          <button class="cat-btn" data-cat="Gunung">Gunung</button>
+          <button class="cat-btn" data-cat="Budaya">Budaya</button>
+          <button class="cat-btn" data-cat="Sejarah">Sejarah</button>
+        </div>
+      </div>
+
+      <section>
+        <h2>DESTINASI WISATA</h2>
+        <div id="cards" class="cards-grid"></div>
+        <p id="no-results" class="muted" style="display:none">Wisata tidak ditemukan</p>
+      </section>
+    </section>
+
+    <section id="page-fav" class="hidden">
+      <h2>Tempat Wisata Favorite Saya</h2>
+      <div id="fav-list" class="cards-grid"></div>
+      <p id="fav-empty" class="muted">Belum ada favorite. Klik tombol "Tambah ke Favorite" pada salah satu wisata.</p>
+    </section>
+
+    <section id="page-contact" class="hidden contact-page">
+      <h2>Kontak — Kritik & Saran</h2>
+      <form id="contact-form" class="contact-form">
+        <label>Nama Pengguna
+          <input id="contact-name" required />
+        </label>
+        <label>Email
+          <input id="contact-email" type="email" required />
+        </label>
+        <label>Pesan atau Saran
+          <textarea id="contact-message" rows="5" required></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit">Kirim</button>
+          <button id="contact-reset" type="button" class="secondary">Reset</button>
+        </div>
+      </form>
+
+      <div id="contact-notif" class="notif hidden">Terima kasih atas saran Anda!</div>
+
+      <h3>Data saran</h3>
+      <div id="contact-entries" class="entries"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-hidden="true">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close" title="Tutup">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span id="year"></span> Info Pariwisata Indonesia dibuat oleh@Najib
+    </div>
+  </footer>
+
+  <script src="sc.js"></script>
+</body>
+</html>
